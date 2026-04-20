@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Audio Player</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div id="app">
+    <h2>Audio Player</h2>
+
+    <div id="loader">
+      <p>Select an audio file to begin</p>
+      <input type="file" id="fileInput" accept="audio/*">
+    </div>
+
+    <div id="player">
+      <canvas id="visualizer"></canvas>
+
+      <p id="trackName">-</p>
+
+      <div class="row" id="timeRow">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="seek" value="0" step="1" min="0">
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="row" id="mainControls">
+        <button id="skipBack">-15s</button>
+        <button id="playBtn">Play</button>
+        <button id="skipFwd">+15s</button>
+      </div>
+
+      <div class="row" id="extraControls">
+        <button id="muteBtn">Mute</button>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+        <button id="loopBtn">Loop: Off</button>
+        <select id="speed">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+
+      <p id="hint">Space: play/pause &nbsp;|&nbsp; ←→: skip &nbsp;|&nbsp; ↑↓: volume &nbsp;|&nbsp; M: mute &nbsp;|&nbsp; L: loop</p>
+    </div>
+
+  </div>
+
+  <audio id="audio"></audio>
+  <script src="index.js"></script>
+</body>
+</html>
